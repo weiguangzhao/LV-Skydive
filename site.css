@@ -65,12 +65,10 @@ figcaption a,.metrics a,td a{color:var(--link);font-weight:500;white-space:nowra
 figcaption a{margin-left:.45em}
 figcaption a svg,.metrics a svg{width:1em}
 figcaption a:hover,.metrics a:hover,td a:hover{text-decoration:underline}
-.lede{max-width:870px;margin:78px auto 80px;text-align:center}
 h2{font-size:clamp(33px,3.35vw,48px);line-height:1.14;text-wrap:balance}
-.lede h2{font-size:clamp(28px,2.6vw,38px)}
-.lede p,.intro p,.scope,.setup,.note,.metrics p,.info p,details p{color:var(--sub);text-wrap:pretty}
-.lede p{font-size:19px;margin:20px auto 0;line-height:1.65}
+.intro p,.scope,.setup,.note,.metrics p,.info p,details p{color:var(--sub);text-wrap:pretty}
 .section{border-top:1px solid var(--edge);padding-block:72px}
+#demos{border-top:0}
 .line,.info,footer{justify-content:space-between;gap:22px}
 .switch{padding:4px;border-radius:24px;background:var(--soft);width:fit-content;flex-shrink:0}
 .switch button{padding:.6em 1.18em;border-radius:22px;line-height:1.3;color:#565b68;font-size:15px;font-weight:500}
@@ -161,7 +159,7 @@ nav{display:none;position:absolute;top:60px;left:0;background:white;width:100%;h
 nav.open{display:grid;gap:0}nav a{height:44px;font-size:16px}nav a:after{display:none}
 h1{font-size:clamp(32px,6.5vw,44px)}h1 br{display:none}.headline{width:93%;margin:34px auto 24px}.team{font-size:17px;margin:18px 0 21px}
 .pill{font-size:14px;padding:12px 16px;gap:6px}.links{gap:8px}.showcase{border-radius:13px}.view{font-size:1.9cqw}.filmTitle{font-size:3cqw}.sensors b{font-size:1.95cqw}.sensors ul{font-size:1.72cqw}.sensors span{font-size:1.5cqw}#toggle,#elapsed{font-size:2.2cqw}#scrub{height:16px}
-figcaption{font-size:13px}.lede,.intro{text-align:left}.lede{margin-block:46px}.lede p,.intro p,.scope,.note,.setup{font-size:16px}
+figcaption{font-size:13px}.intro{text-align:left}.intro p,.scope,.note,.setup{font-size:16px}
 .section{padding-block:46px}#choices{gap:16px 12px}.thumb{margin-bottom:7px}.duration{font-size:11px;bottom:5px;right:5px}.card{font-size:14px }
 #trial{padding:14px;margin-top:24px;scroll-margin-top:74px}.info{flex-direction:column-reverse;gap:4px;margin-bottom:13px}.info p{font-size:14px}#speed{font-size:13px}h3{font-size:21px}.chapters{gap:7px;margin-top:11px}.chapters button,.chapters a{font-size:12px;padding:6px 10px}.chapters a{margin:0}
 #start svg{width:49px;height:49px;padding:15px}.metrics{grid-template-columns:1fr;margin-top:24px}.metrics>div{padding:19px 0 0;border:none;border-top:1px solid var(--edge);margin:18px 0 0}.metrics>div:first-child{padding:0;margin:0}.metrics strong{font-size:39px}.metrics h3{margin:8px 0}.metrics a{padding-top:7px}.setup{padding:18px}.res{margin:22px 0 32px;gap:10px}
