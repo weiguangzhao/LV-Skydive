@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>LV-Skydive: Evaluating and Extending Skydive for Tactile-Aware Robotic Manipulation</title>
-<meta name="description" content="See how Skydive operates robot arms, grippers and dexterous hands through a graphical interface. Watch eight real-robot trials and explore a 3D reconstruction.">
+<meta name="description" content="See how Skydive operates robot arms, grippers and dexterous hands through a graphical interface. Watch six real-robot trials and explore a 3D reconstruction.">
 <meta property="og:title" content="LV-Skydive · Tactile-Aware Robotic Manipulation">
-<meta property="og:description" content="Eight real-robot demonstrations and an interactive 3D workspace from the LV-Robotic Team at NUS.">
+<meta property="og:description" content="Six real-robot demonstrations and an interactive 3D workspace from the LV-Robotic Team at NUS.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="tissue-preview.webp">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=gui3">
+<script defer src="site.js?v=gui3"></script>
 </head>
 <body>
 <a class="skip" href="#demos">Skip to demonstrations</a>
@@ -29,7 +29,7 @@
 </svg>
 <header><div class="bar wrap">
 <a href="#overview" class="brand" aria-label="LV-Skydive home"><span class="nus"><img src="nus.png" alt="NUS"></span><span class="lab"><strong>LV-Lab</strong><small>Learning and Vision Laboratory</small></span></a>
-<nav id="navigation" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#demos">Demos</a><a href="#workspace">3D Workspace</a><a href="#results">Results</a><a href="#resources">Resources</a></nav>
+<nav id="navigation" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#demos">Demos</a><a href="#workspace">GUI Design</a><a href="#results">Results</a><a href="#resources">Resources</a></nav>
 <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i></i><i></i></button>
 </div></header>
 <main>
@@ -58,9 +58,9 @@
 </div>
 </section>
 <section id="demos" class="wrap section">
-<div class="line"><h2>Real-robot demonstrations</h2><div id="groups" class="switch" role="group" aria-label="End effector"><button aria-pressed="true" data-group="0">Dexterous hands</button><button aria-pressed="false" data-group="1">Grippers</button></div></div>
-<p class="note">Eight complete console recordings. Select a task or jump to a key moment. Speed labels refer to the original recording.</p>
-<div id="choices" aria-label="Recordings"></div>
+<h2>Real-robot demonstrations</h2>
+<p class="note">Choose one of six full recordings or jump to a key moment. Speeds are relative to the original recording.</p>
+<div id="choices" role="group" aria-label="Recordings"></div>
 <article id="trial">
 <div class="info"><div><h3 id="trialTitle">Dropping a tissue into a box</h3><p id="trialNote"></p></div><span id="speed"></span></div>
 <div class="screen">
@@ -68,12 +68,36 @@
 <button id="start" aria-label="Play selected recording"><svg><use href="#play"/></svg></button></div>
 <div id="chapters" class="chapters" role="group" aria-label="Jump to moment"></div>
 </article>
-<noscript><p>Full recordings</p><p><a href="tissue.mp4">Tissue</a> · <a href="toast.mp4">Bread</a> · <a href="tube.mp4">Tube</a> · <a href="opening.mp4">Gripper opening</a> · <a href="bottle.mp4">Green bottle</a> · <a href="count.mp4">Counting</a> · <a href="game.mp4">Rock, paper, scissors</a> · <a href="case.mp4">Pencil case</a></p><style>#trial,#groups{display:none}</style></noscript>
+<noscript><p>Full recordings</p><p><a href="tissue.mp4">Tissue into box</a> · <a href="case.mp4">Pencil case</a> · <a href="toast.mp4">Bread transfer</a> · <a href="tube.mp4">Test tube</a> · <a href="count.mp4">Number gestures</a> · <a href="game.mp4">Rock, paper, scissors</a></p><style>#trial{display:none}</style></noscript>
 </section>
 <section id="workspace" class="wrap section">
+<h2>GUI Design</h2>
+<div id="handDemo">
+<h3>Draw a pose in one stroke</h3>
+<p class="poseIntro">Skydive draws a curve across the joints of an arm or a hand. Each column sets one joint angle. Release to move the virtual robot, or press Esc to cancel.</p>
+<div class="poseHead">
+<div class="switch" role="group" aria-label="Choose a joint chart" id="deviceSwitch"><button aria-pressed="true">Hand · 22 joints</button><button aria-pressed="false">Arm · 7 joints</button></div>
+<div class="poseActions"><button id="example" class="pill main"><svg><use href="#play"/></svg> Replay stroke</button><button id="openHand" class="pill"><svg><use href="#reset"/></svg> Reset</button></div>
+</div>
+<div class="poseGrid">
+<div class="plotPanel">
+<div class="plotHead"><b>Joint angles</b><div class="legend"><span>Target</span><span>Pose</span><span>Limits</span></div></div>
+<div class="plotArea"><canvas id="jointPlot" aria-hidden="true"></canvas><div id="jointKeys" role="group" aria-label="Left hand joint angles"></div></div>
+<div id="angleReadout" aria-live="polite">Drag across the chart to set a pose.</div>
+</div>
+<div class="handStage">
+<canvas id="handView" tabindex="0" aria-label="Virtual left hand. Drag or use the arrow keys to rotate. Home restores the view."></canvas>
+<span class="handBadge">W01 · Offline preview</span>
+<span id="handHint">Drag to rotate</span>
+<button id="handHome" aria-label="Reset model view"><svg><use href="#reset"/></svg></button>
+</div>
+</div>
+<p class="poseNote">Gray bars mark joint limits. Blue shows the target angles and purple shows the current pose. On hardware, Skydive compares the targets with measured angles to see which joints stop short.</p>
+</div>
 <div class="split">
-<div class="intro"><h2>Look around the workspace</h2><p>In simulation, Skydive can orbit a scene. On hardware, π⁴ reconstructs the workspace from two external RGB views without prior camera calibration.</p>
-<p>Rotate this recorded point cloud to locate the red object relative to the table edge. The view changes while the robot stays still.</p>
+<div class="intro"><h3>3D reconstruction</h3>
+<p>Skydive can change the camera angle in simulation. On the real robot, π⁴ reconstructs a 3D view from two external RGB cameras without prior calibration.</p>
+<p>Drag the point cloud to see how close the red object is to the table edge. The viewpoint changes while the robot stays still.</p>
 <div class="switch" id="perspectives" role="group" aria-label="Point cloud viewpoint"><button data-view="0" aria-pressed="true">Oblique</button><button data-view="1" aria-pressed="false">Front</button><button data-view="2" aria-pressed="false">Top</button></div>
 </div>
 <div class="model" id="model">
@@ -102,8 +126,7 @@
 <section class="section wrap" id="resources"><h2>Resources</h2>
 <div class="res">
 <a href="LV-Skydive.pdf" target="_blank" rel="noopener"><svg class="paper"><use href="#paper"/></svg><span>Technical report<small>Preliminary · 33 pages · PDF</small></span><svg><use href="#arr"/></svg></a>
-<a href="https://github.com/weiguangzhao/LV-Skydive/tree/project-page" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span>GitHub<small>Project page and demo files</small></span><svg><use href="#arr"/></svg></a>
-<a href="https://arxiv.org/abs/2611.23144" target="_blank" rel="noopener"><svg class="blue"><use href="#cube"/></svg><span>π⁴<small>Scene geometry and motion</small></span><svg><use href="#arr"/></svg></a></div>
+<a href="https://github.com/weiguangzhao/LV-Skydive/tree/project-page" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span>GitHub<small>Project page and demo files</small></span><svg><use href="#arr"/></svg></a></div>
 <div class="line citation"><h3>Citation</h3><button class="pill" id="copy"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
 <pre id="bib">@techreport{lvrobotic2026skydive,
   title       = {{LV-Skydive}: Evaluating and Extending {Skydive} for
