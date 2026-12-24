@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>LV-Skydive: Evaluating and Extending Skydive for Tactile-Aware Robotic Manipulation</title>
+<meta name="description" content="See how Skydive operates robot arms, grippers and dexterous hands through a graphical interface. Watch eight real-robot trials and explore a 3D reconstruction.">
+<meta property="og:title" content="LV-Skydive · Tactile-Aware Robotic Manipulation">
+<meta property="og:description" content="Eight real-robot demonstrations and an interactive 3D workspace from the LV-Robotic Team at NUS.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="tissue-preview.webp">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#demos">Skip to demonstrations</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M5 5l14 14m-13 0h13V6"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+ <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.14c-3.19.69-3.87-1.35-3.87-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.74.12 3.03a4.47 4.47 0 0 1 1.18 3.08c0 4.4-2.69 5.36-5.25 5.65.42.36.78 1.06.78 2.15v3.12c0 .3.21.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<header><div class="bar wrap">
+<a href="#overview" class="brand" aria-label="LV-Skydive home"><span class="nus"><img src="nus.png" alt="NUS"></span><span class="lab"><strong>LV-Lab</strong><small>Learning and Vision Laboratory</small></span></a>
+<nav id="navigation" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#demos">Demos</a><a href="#workspace">3D Workspace</a><a href="#results">Results</a><a href="#resources">Resources</a></nav>
+<button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><i></i><i></i></button>
+</div></header>
+<main>
+<section id="overview">
+<div class="headline">
+<h1>LV-Skydive: Evaluating and Extending Skydive <br>for Tactile-Aware Robotic Manipulation</h1>
+<p class="team"><span>LV-Robotic Team</span> <i>·</i> <span>National University of Singapore</span></p>
+<div class="links">
+<a class="pill" href="https://github.com/weiguangzhao/LV-Skydive/tree/project-page" target="_blank" rel="noopener"><svg><use href="#git"/></svg> GitHub</a>
+<a class="pill" href="LV-Skydive.pdf" target="_blank" rel="noopener"><svg class="paper"><use href="#paper"/></svg> Technical Report</a>
+<a class="pill main" href="#demos">Explore demos <svg><use href="#down"/></svg></a>
+</div></div>
+<div class="wrap">
+<figure>
+<div class="showcase">
+<video id="teaser" width="1680" height="742" muted loop playsinline preload="metadata" poster="tissue-preview.webp" aria-label="A hand picks up a tissue and drops it into a box. The wrist and front cameras show the movement alongside five fingertip maps."></video>
+<span class="view left"><i></i>Wrist camera</span><span class="view right"><i></i>Front camera</span>
+<div class="sensors"><div><b>Left fingertips</b><span>Low <i></i> High</span></div><ul><li>Thumb</li><li>Index</li><li>Middle</li><li>Ring</li><li>Little</li></ul></div>
+<div class="film"><span class="filmTitle">Tissue into box <small id="reelSpeed">10×</small></span>
+<div class="controls"><button id="toggle" aria-label="Play preview"><svg><use href="#play"/></svg></button><input id="scrub" aria-label="Preview position" type="range" min="0" max="20" step=".01" value="0"><span id="elapsed">0:00</span></div></div>
+</div>
+<figcaption>The fingertip signals fade as the hand opens. The wrist camera shows where the tissue lands. <a href="#demo-tissue">Watch full trial <svg><use href="#arr"/></svg></a></figcaption>
+</figure>
+<div class="lede"><h2>How does a computer-use agent know it has a grip?</h2>
+<p>Skydive operates robots by clicking and dragging on a control panel. A camera can show a finger overlapping an object even when a gap remains. We give Skydive two more ways to inspect the grasp. It can rotate a 3D reconstruction to judge depth and read fingertip maps to check contact.</p></div>
+</div>
+</section>
+<section id="demos" class="wrap section">
+<div class="line"><h2>Real-robot demonstrations</h2><div id="groups" class="switch" role="group" aria-label="End effector"><button aria-pressed="true" data-group="0">Dexterous hands</button><button aria-pressed="false" data-group="1">Grippers</button></div></div>
+<p class="note">Eight complete console recordings. Select a task or jump to a key moment. Speed labels refer to the original recording.</p>
+<div id="choices" aria-label="Recordings"></div>
+<article id="trial">
+<div class="info"><div><h3 id="trialTitle">Dropping a tissue into a box</h3><p id="trialNote"></p></div><span id="speed"></span></div>
+<div class="screen">
+<video playsinline id="recording" preload="none" controls muted poster="tissue.webp" aria-label="Full robot demonstration"></video>
+<button id="start" aria-label="Play selected recording"><svg><use href="#play"/></svg></button></div>
+<div id="chapters" class="chapters" role="group" aria-label="Jump to moment"></div>
+</article>
+<noscript><p>Full recordings</p><p><a href="tissue.mp4">Tissue</a> · <a href="toast.mp4">Bread</a> · <a href="tube.mp4">Tube</a> · <a href="opening.mp4">Gripper opening</a> · <a href="bottle.mp4">Green bottle</a> · <a href="count.mp4">Counting</a> · <a href="game.mp4">Rock, paper, scissors</a> · <a href="case.mp4">Pencil case</a></p><style>#trial,#groups{display:none}</style></noscript>
+</section>
+<section id="workspace" class="wrap section">
+<div class="split">
+<div class="intro"><h2>Look around the workspace</h2><p>In simulation, Skydive can orbit a scene. On hardware, π⁴ reconstructs the workspace from two external RGB views without prior camera calibration.</p>
+<p>Rotate this recorded point cloud to locate the red object relative to the table edge. The view changes while the robot stays still.</p>
+<div class="switch" id="perspectives" role="group" aria-label="Point cloud viewpoint"><button data-view="0" aria-pressed="true">Oblique</button><button data-view="1" aria-pressed="false">Front</button><button data-view="2" aria-pressed="false">Top</button></div>
+</div>
+<div class="model" id="model">
+<canvas id="cloud" tabindex="0" aria-label="Recorded π⁴ point cloud. Drag or use the arrow keys to rotate. Use plus and minus to zoom."></canvas>
+<span class="view static"><svg><use href="#cube"/></svg>107,352 points</span><div class="tools"><button aria-label="Zoom in" data-zoom="1.18">+</button><button aria-label="Zoom out" data-zoom="0.847">−</button><button aria-label="Reset view" data-zoom="0"><svg><use href="#reset"/></svg></button></div>
+<span id="hint">Drag to rotate</span></div></div>
+<p class="setup"><b>Experimental setup</b> Two Franka Research 3 arms carry two 22-joint Sharpa Wave (W01) hands. An Ubuntu workstation with a GeForce RTX 3080 runs robot control and 3D reconstruction. Skydive uses the browser interface on a Mac.</p>
+</section>
+<section class="wrap section" id="results"><h2>Results in simulation</h2>
+<div class="metrics">
+<div><strong>97<span> / 133</span></strong><h3>Arm trials passed</h3><p>Skydive used 19 control panels on seven tasks. Each panel solved at least three.</p><a href="LV-Skydive.pdf#page=3" target="_blank" rel="noopener">Table 1 <svg><use href="#arr"/></svg></a></div>
+<div><strong>76<span> / 92</span></strong><h3>Hand trials with vision alone</h3><p>The simulator supplied the object position and task stage even with finger loads hidden.</p><a href="LV-Skydive.pdf#page=16" target="_blank" rel="noopener">Table 9 <svg><use href="#arr"/></svg></a></div>
+<div><strong>76<span> / 92</span></strong><h3>Hand trials with vision and touch</h3><p>Showing finger loads gave the same total. The outcome changed in 14 pairs, seven each way.</p><a href="LV-Skydive.pdf#page=16" target="_blank" rel="noopener">Table 9 <svg><use href="#arr"/></svg></a></div>
+</div>
+<p class="scope">The hardware videos illustrate what touch can reveal about contact. Testing whether touch improves real-world task success would require matched trials with the maps shown and hidden.</p>
+<details><summary>Four manipulation benchmarks</summary>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Trials</th><th>Success</th><th>Report</th></tr></thead>
+<tbody>
+<tr><th>LIBERO-PRO</th><td>240</td><td>60.0%</td><td><a href="LV-Skydive.pdf#page=6" target="_blank" rel="noopener">Table 3</a></td></tr>
+<tr><th>RoboCasa365</th><td>90</td><td>22.2%</td><td><a href="LV-Skydive.pdf#page=7" target="_blank" rel="noopener">Table 4</a></td></tr>
+<tr><th>RoboTwin 2.0</th><td>160</td><td>25.6%</td><td><a href="LV-Skydive.pdf#page=8" target="_blank" rel="noopener">Table 5</a></td></tr>
+<tr><th>RoboDojo</th><td>60</td><td>3.3%</td><td><a href="LV-Skydive.pdf#page=9" target="_blank" rel="noopener">Table 6</a></td></tr>
+</tbody></table></div>
+<p>Each benchmark uses its own task definitions and evaluation protocol. LIBERO-PRO weights both variants equally.</p></details>
+</section>
+<section class="section wrap" id="resources"><h2>Resources</h2>
+<div class="res">
+<a href="LV-Skydive.pdf" target="_blank" rel="noopener"><svg class="paper"><use href="#paper"/></svg><span>Technical report<small>Preliminary · 33 pages · PDF</small></span><svg><use href="#arr"/></svg></a>
+<a href="https://github.com/weiguangzhao/LV-Skydive/tree/project-page" target="_blank" rel="noopener"><svg><use href="#git"/></svg><span>GitHub<small>Project page and demo files</small></span><svg><use href="#arr"/></svg></a>
+<a href="https://arxiv.org/abs/2611.23144" target="_blank" rel="noopener"><svg class="blue"><use href="#cube"/></svg><span>π⁴<small>Scene geometry and motion</small></span><svg><use href="#arr"/></svg></a></div>
+<div class="line citation"><h3>Citation</h3><button class="pill" id="copy"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre id="bib">@techreport{lvrobotic2026skydive,
+  title       = {{LV-Skydive}: Evaluating and Extending {Skydive} for
+                 Tactile-Aware Robotic Manipulation},
+  author      = {{LV-Robotic Team}},
+  institution = {National University of Singapore},
+  year        = {2026},
+  note        = {Preliminary technical report}
+}</pre>
+</section></main>
+<footer class="wrap"><span>LV-Robotic Team · National University of Singapore</span><a href="#overview">Back to top ↑</a></footer>
+</body>
+</html>
