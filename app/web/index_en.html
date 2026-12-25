@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skydive · Dual Arm &amp; Hand Console</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
+        </symbol>
+        <symbol id="cam" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="14" height="14" rx="3" />
+          <path d="m16 10 6-4v12l-6-4" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+        <symbol id="arm" viewBox="0 0 24 24">
+          <path d="M4 4v6m0 5v5m8-16v10m0 5v1m8-16v2m0 5v9" />
+          <circle cx="4" cy="12.5" r="2.5" />
+          <circle cx="12" cy="16.5" r="2.5" />
+          <circle cx="20" cy="8.5" r="2.5" />
+        </symbol>
+        <symbol id="return" viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6" />
+          <circle cx="12" cy="12" r="2.6" />
+        </symbol>
+        <symbol id="unlock" viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" />
+        </symbol>
+        <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></symbol>
+      </defs>
+    </svg>
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="9" fill="#245fe9" />
+          <path
+            d="M5 12 16 7l11 5-11 5zM5 17l11 5 11-5M10 24l6 3 6-3"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linejoin="round"
+          /></svg
+        >Skydive
+      </div>
+      <strong>Dual Arm &amp; Hand Console</strong><span class="model">Franka FR3 × Sharpa Wave</span>
+      <span id="mode">Disconnected</span>
+      <div class="actions">
+        <label class="tac-option"
+          ><input type="checkbox" id="no-tac-info" autocomplete="off" />Hide touch</label
+        >
+        <label class="tac-option"
+          ><input type="checkbox" id="no-digital-twin" autocomplete="off" />Hide twin</label
+        >
+        <button id="home" disabled>
+          <svg><use href="#return" /></svg>Reset both arms
+        </button>
+        <button id="toggle" disabled>
+          <svg><use href="#unlock" /></svg><span>Enable control</span>
+        </button>
+        <button id="off" disabled title="Stop both arms and disable both hands">
+          <svg><use href="#power" /></svg>Stop &amp; release
+        </button>
+      </div>
+    </nav>
+    <main>
+      <section class="panel scene">
+        <header>
+          <div class="scene-tabs" role="group" aria-label="Scene source">
+            <button id="twin-tab" aria-pressed="true">Digital twin</button>
+            <button id="cloud-tab" hidden aria-pressed="false">π⁴ Cloud</button>
+          </div>
+          <div class="views">
+            <select id="camera" aria-label="Digital twin view">
+              <option value="arms">Overview</option>
+              <option value="top">Top view</option>
+              <option value="hands">Both hands</option>
+              <option value="left">Left hand</option>
+              <option value="right">Right hand</option></select
+            ><button id="pose">Actual</button>
+          </div>
+          <div class="views cloud-views" hidden>
+            <select id="cloud-view" aria-label="Point cloud view">
+              <option value="oblique">Overview</option>
+              <option value="top">Top view</option>
+              <option value="side">Side view</option>
+            </select>
+            <button id="cloud-hold" hidden>Freeze</button>
+          </div>
+          <button id="view" title="Reset view">
+            <svg><use href="#return" /></svg>
+          </button>
+          <button class="zoom" title="Expand">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </header>
+        <div class="scene-body">
+          <div id="stage">
+            <div id="cloud-panel" hidden>
+              <canvas
+                id="cloud-canvas"
+                aria-label="Estimated RGB point cloud. Drag to orbit, scroll to zoom."
+              ></canvas>
+              <div class="cloud-info">
+                <select
+                  id="cloud-inputs"
+                  aria-label="Reconstruction cameras"
+                  autocomplete="off"
+                  title="Only affects reconstruction, not video feeds"
+                >
+                  <option value="2" selected>2 external</option>
+                  <option value="4">All 4 cameras</option>
+                </select>
+                <select
+                  id="cloud-quality"
+                  aria-label="Point cloud quality"
+                  autocomplete="off"
+                  title="Hands prioritizes dark areas above the worktop. HD uses 848 × 480."
+                >
+                  <option value="hd" selected>HD hands</option>
+                  <option value="hands">Hands</option>
+                  <option value="standard">Standard</option>
+                </select>
+                <button id="cloud-aim" type="button" hidden>Pick</button>
+                <span id="cloud-state" role="status"></span>
+              </div>
+              <span id="cloud-stamp"></span>
+              <div id="cloud-notice" hidden>
+                <span></span><button id="cloud-retry" hidden>Retry</button>
+              </div>
+            </div>
+            <canvas id="rig"></canvas
+            ><span class="scene-note">Illustrative layout · Drag to rotate / Scroll to zoom</span
+            ><span id="render-note">Loading model…</span>
+          </div>
+          <aside>
+            <div class="pad-head">
+              <span title="Tactile deformation">Tactile</span>
+              <button
+                type="button"
+                id="zero-right"
+                aria-controls="zero-prompt"
+                aria-expanded="false"
+                disabled
+              >
+                Zero R
+              </button>
+              <div id="zero-prompt" hidden role="group" aria-labelledby="zero-question">
+                <strong id="zero-question">Zero the right-hand display?</strong>
+                <p>
+                  Keep all five right fingertips still and unloaded for about 2 seconds. This shows
+                  estimated changes only and can hide steady contact.
+                </p>
+                <div>
+                  <button type="button" id="zero-cancel">Cancel</button
+                  ><button type="button" id="zero-start">Capture zero</button>
+                </div>
+              </div>
+            </div>
+            <div id="pads"></div>
+            <div class="scale">0<i></i><span id="scale">—</span></div>
+          </aside>
+        </div>
+      </section>
+      <section class="panel streams">
+        <header>
+          <svg><use href="#cam" /></svg>Cameras<span id="online"></span><small id="range"></small>
+        </header>
+        <div id="feeds"></div>
+      </section>
+      <div id="controls"></div>
+    </main>
+    <footer>
+      <i id="led"></i><b id="phase">Connecting</b><span id="hint">Waiting for the Ubuntu server</span
+      ><output id="error" role="alert"></output><span id="duration"></span>
+    </footer>
+    <dialog id="reset-incomplete" aria-labelledby="reset-message">
+      <p id="reset-message">
+        Reset incomplete. Try adjusting one joint at a time before resetting again.
+      </p>
+      <form method="dialog"><button>OK</button></form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

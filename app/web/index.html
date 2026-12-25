@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Skydive · 双臂双手控制台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="box" viewBox="0 0 24 24">
+          <path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
+        </symbol>
+        <symbol id="cam" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="14" height="14" rx="3" />
+          <path d="m16 10 6-4v12l-6-4" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+        <symbol id="arm" viewBox="0 0 24 24">
+          <path d="M4 4v6m0 5v5m8-16v10m0 5v1m8-16v2m0 5v9" />
+          <circle cx="4" cy="12.5" r="2.5" />
+          <circle cx="12" cy="16.5" r="2.5" />
+          <circle cx="20" cy="8.5" r="2.5" />
+        </symbol>
+        <symbol id="return" viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6" />
+          <circle cx="12" cy="12" r="2.6" />
+        </symbol>
+        <symbol id="unlock" viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" />
+        </symbol>
+        <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></symbol>
+      </defs>
+    </svg>
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="9" fill="#245fe9" />
+          <path
+            d="M5 12 16 7l11 5-11 5zM5 17l11 5 11-5M10 24l6 3 6-3"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linejoin="round"
+          /></svg
+        >Skydive
+      </div>
+      <strong>双臂双手控制台</strong><span class="model">Franka FR3 × Sharpa Wave</span>
+      <span id="mode">未连接</span>
+      <div class="actions">
+        <label class="tac-option"
+          ><input type="checkbox" id="no-tac-info" autocomplete="off" />隐藏触觉</label
+        >
+        <label class="tac-option"
+          ><input type="checkbox" id="no-digital-twin" autocomplete="off" />隐藏孪生</label
+        >
+        <button id="home" disabled>
+          <svg><use href="#return" /></svg>双臂复位
+        </button>
+        <button id="toggle" disabled>
+          <svg><use href="#unlock" /></svg><span>激活控制</span>
+        </button>
+        <button id="off" disabled title="停止双臂运动并释放双手使能">
+          <svg><use href="#power" /></svg>停止并释放
+        </button>
+      </div>
+    </nav>
+    <main>
+      <section class="panel scene">
+        <header>
+          <div class="scene-tabs" role="group" aria-label="场景来源">
+            <button id="twin-tab" aria-pressed="true">数字孪生</button>
+            <button id="cloud-tab" hidden aria-pressed="false">π⁴ 点云</button>
+          </div>
+          <div class="views">
+            <select id="camera" aria-label="数字孪生视角">
+              <option value="arms">工位全景</option>
+              <option value="top">俯视</option>
+              <option value="hands">双手特写</option>
+              <option value="left">左手特写</option>
+              <option value="right">右手特写</option></select
+            ><button id="pose">实际</button>
+          </div>
+          <div class="views cloud-views" hidden>
+            <select id="cloud-view" aria-label="点云视角">
+              <option value="oblique">斜视</option>
+              <option value="top">俯视</option>
+              <option value="side">侧视</option>
+            </select>
+            <button id="cloud-hold" hidden>定格</button>
+          </div>
+          <button id="view" title="恢复默认视角">
+            <svg><use href="#return" /></svg>
+          </button>
+          <button class="zoom" title="放大">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </header>
+        <div class="scene-body">
+          <div id="stage">
+            <div id="cloud-panel" hidden>
+              <canvas id="cloud-canvas" aria-label="RGB 估计点云，拖动旋转，滚轮缩放。"></canvas>
+              <div class="cloud-info">
+                <select
+                  id="cloud-inputs"
+                  aria-label="重建相机"
+                  autocomplete="off"
+                  title="只影响点云重建，视频画面不变"
+                >
+                  <option value="2" selected>双外置</option>
+                  <option value="4">全部四路</option>
+                </select>
+                <select
+                  id="cloud-quality"
+                  aria-label="点云质量"
+                  autocomplete="off"
+                  title="手部模式优先保留桌面上方的深色区域，高清使用 848 × 480。"
+                >
+                  <option value="hd" selected>高清手部</option>
+                  <option value="hands">手部优先</option>
+                  <option value="standard">标准</option>
+                </select>
+                <button id="cloud-aim" type="button" hidden>选区</button>
+                <span id="cloud-state" role="status"></span>
+              </div>
+              <span id="cloud-stamp"></span>
+              <div id="cloud-notice" hidden>
+                <span></span><button id="cloud-retry" hidden>重试</button>
+              </div>
+            </div>
+            <canvas id="rig"></canvas><span class="scene-note">示意布局 · 拖动旋转 / 滚轮缩放</span
+            ><span id="render-note">载入模型…</span>
+          </div>
+          <aside>
+            <div class="pad-head">
+              <span title="十指相对形变">十指触觉</span>
+              <button
+                type="button"
+                id="zero-right"
+                aria-controls="zero-prompt"
+                aria-expanded="false"
+                disabled
+              >
+                右手归零
+              </button>
+              <div id="zero-prompt" hidden role="group" aria-labelledby="zero-question">
+                <strong id="zero-question">将右手当前显示设为零位？</strong>
+                <p>请确认右手五指空载并保持静止约 2 秒。归零后只显示估计变化，持续接触可能被隐藏。</p>
+                <div>
+                  <button type="button" id="zero-cancel">取消</button
+                  ><button type="button" id="zero-start">采集零位</button>
+                </div>
+              </div>
+            </div>
+            <div id="pads"></div>
+            <div class="scale">0<i></i><span id="scale">—</span></div>
+          </aside>
+        </div>
+      </section>
+      <section class="panel streams">
+        <header>
+          <svg><use href="#cam" /></svg>相机视图<span id="online"></span><small id="range"></small>
+        </header>
+        <div id="feeds"></div>
+      </section>
+      <div id="controls"></div>
+    </main>
+    <footer>
+      <i id="led"></i><b id="phase">连接中</b><span id="hint">等待 Ubuntu 控制台</span
+      ><output id="error" role="alert"></output><span id="duration"></span>
+    </footer>
+    <dialog id="reset-incomplete" aria-labelledby="reset-message">
+      <p id="reset-message">复位未完成，请先尝试调整单个关节角度再进行复位</p>
+      <form method="dialog"><button>确定</button></form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

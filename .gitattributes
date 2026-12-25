@@ -1,0 +1,5 @@
+* text=auto
+*.stl binary
+app/web/hand/SkydiveMeshes.js -diff linguist-generated=true
+app/web/hand/SkydiveRig.js -diff linguist-generated=true
+app/web/hand/three.min.js -diff linguist-vendored=true

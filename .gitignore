@@ -1,0 +1,29 @@
+# Local tools and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.env
+.env.*
+*.pem
+*.key
+*.hosts
+
+# Local deployments, scene samples and recordings
+*.bin
+*.ply
+*.npz
+*.mov
+*.part
+*.zip
+*.safetensors
+Skydive-Recordings/
+app/mac.py
+app/movie.py
+app/recorder.py
+app/pi4_bridge.py
