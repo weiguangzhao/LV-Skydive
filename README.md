@@ -1,4 +1,4 @@
-# Skydive UI
+# LV-Skydive: Evaluating and Extending Skydive for Tactile-Aware Robotic Dexterous Manipulation.
 
 Bilingual browser console for two Franka FR3 arms and two Sharpa Wave hands. The interface combines joint charts, a 3D pose viewer, RGB and depth views, fingertip heatmaps, and an optional π⁴ point cloud.
 
