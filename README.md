@@ -2,6 +2,8 @@
 
 Bilingual browser console for two Franka FR3 arms and two Sharpa Wave hands. The interface combines joint charts, a 3D pose viewer, RGB and depth views, fingertip heatmaps, and an optional π⁴ point cloud.
 
+![Skydive UI offline preview showing two simulated FR3 arms, hand and arm joint charts, and four virtual RGB and depth camera pairs](docs/images/skydive-ui.png)
+
 ## Try the offline preview
 
 Run the following command from the repository root with Python 3 installed. The browser loads local ES modules and model files directly. No build step or package installation is required.
