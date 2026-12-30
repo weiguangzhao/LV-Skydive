@@ -1,0 +1,45 @@
+# Global maximum publish rate. Hardware capture can be faster.
+fps: 15
+jpeg_quality: 78
+timeout_ms: 5000
+retry_s: 4
+cameras:
+  scene:
+    model: L515
+    serial: 'f1470834'
+    clockwise: 180
+    color_size: [960, 540]
+    depth_size: [640, 480]
+    depth_m: [0.25, 2.5]
+    capture_fps: 30
+  scene2:
+    model: D405
+    serial: '260522273618'
+    clockwise: 0
+    color_size: [848, 480]
+    depth_size: [848, 480]
+    depth_m: [0.25, 2.5]
+    capture_fps: 15
+  left:
+    model: D405
+    serial: '260322279772'
+    clockwise: 270
+    color_size: [640, 480]
+    depth_size: [640, 480]
+    depth_m: [0.06, 0.65]
+    capture_fps: 15
+  right:
+    model: D405
+    serial: '260322272638'
+    clockwise: 90
+    color_size: [640, 480]
+    depth_size: [640, 480]
+    depth_m: [0.06, 0.65]
+    capture_fps: 15
+# Thumb to little finger. DEFORM3_SE is uint8, not a metric displacement.
+tactile:
+  left: [9, 8, 7, 6, 5]
+  right: [4, 3, 2, 1, 0]
+  fps: 30
+  baseline_frames: 15
+  delta_scale: 32

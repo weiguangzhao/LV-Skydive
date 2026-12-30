@@ -1,0 +1,23 @@
+left: 172.16.0.2
+right: 172.17.0.2
+# libfranka examples/generate_joint_position_motion.cpp, q_goal (J1 ... J7)
+reset_deg: [0, -45, 0, -135, 0, 90, 45]
+# FR3 rectangular limits, same as the previous backend
+min_rad: [-2.3476, -1.5454, -2.4937, -2.7714, -2.5100, 0.7773, -2.7045]
+max_rad: [2.3476, 1.5454, 2.4937, -0.4226, 2.5100, 4.2841, 2.7045]
+relative_dynamics_factor: 0.2
+feedback_ms: 20
+stale_ms: 150
+heartbeat_ms: 400
+tolerance_deg: 0.5
+motion_timeout_s: 90
+sim_speed_deg_s: 30
+sdk:
+  libfranka_prefix: ~/workspace/ros2_ws/install/libfranka
+  libraries:
+    - .venv/lib
+    - ~/workspace/ros2_ws/install/libfranka/lib
+    - /opt/ros/humble/lib/x86_64-linux-gnu
+    - /opt/ros/humble/lib
+loopback:
+  simulator_dir: ../../skydive-lv/franky-control

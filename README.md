@@ -1,51 +1,47 @@
-# LV-Skydive: Evaluating and Extending Skydive for Tactile-Aware Robotic Dexterous Manipulation.
+# Dexterous hand
 
-Bilingual browser console for two Franka FR3 arms and two Sharpa Wave hands. The interface combines joint charts, a 3D pose viewer, RGB and depth views, fingertip heatmaps, and an optional π⁴ point cloud.
+两台 Franka FR3、两只 Sharpa Wave 的真机控制台。Mac 显示关节反馈、数字孪生、RGB-D、十指触觉和 π⁴ 点云。Ubuntu 负责硬件控制、传感器采集和 GPU 推理。
 
-![LV-Skydive manipulation benchmarks, simulated vision and touch, and real robot grasping experiments](docs/images/skydive-overview-benchmarks.png)
+| 目录 | 部署位置 | 入口 |
+| --- | --- | --- |
+| [mac/](mac/README.md) | Mac，Python 3 和 OpenSSH | `./mac/start.sh user@station` |
+| [control/](control/README.md) | Ubuntu 工位 | `./control/start.sh` |
 
-## Try the offline preview
+## 首次部署
 
-Run the following command from the repository root with Python 3 installed. The browser loads local ES modules and model files directly. No build step or package installation is required.
+从 Mac 仓库根目录执行。把 `user@station` 换成实际 SSH 地址或已配置的别名。首次登录先核对 SSH 主机指纹。只需上传 `control/`，Mac 网页和 Git 历史留在本地。
 
 ```sh
-python3 -m http.server 8000 --bind localhost --directory app/web
+ssh user@station 'mkdir -p ~/workspace/LV-Skydive'
+scp -r control user@station:workspace/LV-Skydive/
 ```
 
-Open [English](http://localhost:8000/index_en.html) or [中文](http://localhost:8000/index.html) in a WebGL-capable browser. Select **Enable control** and click or drag across joint tracks to explore the model. Press **Esc** to cancel an unfinished drag.
+在 Ubuntu 上准备[系统依赖和 SDK](control/README.md)，核对三个目录里的 `config.yaml`，特别是双臂 IP、双手 SDK 路径和相机序列号。安装脚本会检查 π⁴ 权重和 CUDA，不连接设备。
 
-Preview mode renders four virtual RGB/depth pairs from the same joint state. It models joint interpolation only. It opens no station sockets and has no physical contact model, tactile data, prerecorded point clouds or grasp scoring.
+```sh
+cd ~/workspace/LV-Skydive
+./control/setup.sh
+```
 
-## Connect to a station
+## 日常启动
 
-Serve `app/web` through a compatible, trusted station gateway. Append `?station=1` to the page URL to opt in. A host can force preview by setting `data-offline` on the HTML root. The static server above is for preview only.
+1. 在 Ubuntu 工位确认设备、负载、运动空间及急停状态，退出占用设备的其他程序，保持指尖空载。**启动会连接真机，Franky 会设置默认碰撞阈值。**
 
-| Same-origin endpoint | Interface |
-| --- | --- |
-| `/control` | WebSocket for device metadata, status, and user commands. The station reports its operating mode. |
-| `/video` | WebSocket for JPEG frames. The first byte selects a channel in `info.channels`. A text frame ends a batch. |
-| `/pi4/cloud` | Optional POST endpoint for cloud data. The viewer supports two or four RGB inputs. |
+   ```sh
+   cd ~/workspace/LV-Skydive
+   ./control/start.sh
+   ```
 
-**Live hardware** means controls can command physical devices. The digital twin displays joint feedback or the selected targets. **Pause input** does not cancel previously submitted commands. A disconnected station stays disconnected until it reconnects. There is no automatic switch to preview.
+2. 在 Mac 仓库根目录运行，保持两端终端开启。
 
-The π⁴ point cloud can use two external RGB cameras. The tactile heatmaps show relative fingertip deformation for both hands.
+   ```sh
+   ./mac/start.sh user@station
+   ```
 
-The station provides colorized depth images. **Zero R** estimates changes relative to a display baseline from 15 samples per right fingertip. **Restore R** returns to the incoming heatmaps. No calibration or motion commands are sent by these display tools. The point cloud is an uncalibrated estimate. **Pick** changes the region prioritized by the viewer.
+3. Mac 自动打开[中文控制台](http://127.0.0.1:8766/index.html?station=1)，也可使用 [English](http://127.0.0.1:8766/index_en.html?station=1)。确认显示「工位 · 真机」并核对实际反馈。选择「π⁴ 点云」时才启动工位上的重建进程。
 
-This repository contains the browser client. Supply the station backend, device drivers and point-cloud service separately. The client includes no video recorder or station credentials.
+Mac 网关通过同一条 SSH 连接转发 `/control` 和 `/video`，并为 `POST /pi4/cloud` 调用工位的 [π⁴ 推理程序](control/skydive-pi4/README.md)。无需对外开放 8765 或 8766 端口。暂停输入、关闭页面或断开隧道均不会撤销已发动作。
 
-## Source guide
+## 代码来源
 
-| File under `app/web/` | Responsibility |
-| --- | --- |
-| `app.js`, `runtime.js` | UI events, device state, mode selection and WebSocket setup |
-| `joint-plot.js`, `tactile.js` | Joint charts and display-only tactile processing |
-| `preview.js`, `hand/` | Kinematic preview, renderer, model data and meshes |
-| `pi4.js` | Point cloud decoding, rendering and region selection |
-| `index.html`, `index_en.html`, `lang.js`, `style.css` | Chinese and English interfaces |
-
-With Node.js 20 or later, run `node --test` from the repository root to check preview and connection behavior. The tests use local models and stubbed sockets.
-
-## Licensing
-
-See [LICENSE](LICENSE) for the application and [the bundled notices](app/web/licenses/) for third-party material. The Three.js files, Franka and Sharpa model data, and related notices retain their upstream attribution. The kinematics source cites the MuJoCo Menagerie model. Keep these files together when redistributing the client.
+前端的 [MIT 许可证](mac/LICENSE) 和[第三方声明](mac/app/web/licenses/)随前端保留。工位控制代码来自私有仓库 `LearnerSebM/Franka_Sharpa-Wave_WebControl` 的 `1ccb3da04ae554b42b6497656a1b7985f9cdbde7` 快照。Mac 网关和点云服务基于本地 Skydive 交接包。模型权重单独管理，第三方源码及许可见 [vendor](control/skydive-pi4/vendor/)。

@@ -1,0 +1,20 @@
+sdk:
+  python_path: /opt/sharpa-wave-sdk/python
+  discovery_s: 8
+  speed_coeff: 0.5
+  current_coeff: 0.3
+
+# Optional device selectors in addition to SDK HandSide.
+left:  {sn: null, ip: null}
+right: {sn: null, ip: null}
+
+# J1..J22 as ordered in the Sharpa Wave position example, degrees.
+reset_deg: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+feedback_ms: 20
+stale_ms: 150
+heartbeat_ms: 400
+setup_timeout_s: 1.0
+motion_timeout_s: 2
+reset_timeout_s: 5
+tolerance_deg: 1.0
+sim_speed_deg_s: 35
