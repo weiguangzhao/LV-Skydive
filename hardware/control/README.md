@@ -2,7 +2,7 @@
 
 ## 真机部署
 
-本目录单独部署到 Ubuntu 工位。默认位置是 `~/workspace/LV-Skydive/control`，Mac 网关通过 SSH 连接本机回环端口 8765。安装和启动命令见[仓库首页](../README.md)。
+本目录单独部署到 Ubuntu 工位。默认位置是 `~/workspace/LV-Skydive/control`，Mac 网关通过 SSH 连接本机回环端口 8765。安装和启动命令见[真机部署说明](../README.md)。
 
 - 系统基线为 Ubuntu x86_64、Python 3.10、libfranka 0.18.2 和 Sharpa Wave SDK 5.0.11。下方列出编译依赖，另需安装 `python3-opencv`、Python 3.11 及其 venv 模块，并准备支持 CUDA 的 NVIDIA 驱动。
 - 执行 `./setup.sh` 构建或复用 Franka 虚拟环境，检查双手 SDK，安装 RealSense 依赖并配置[π⁴](skydive-pi4/README.md)。Web 服务直接复用 Franka 环境运行双手控制代码。

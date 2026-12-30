@@ -23,8 +23,8 @@ __pycache__/
 *.zip
 *.safetensors
 Skydive-Recordings/
-mac/app/movie.py
-mac/app/recorder.py
-control/skydive-pi4/cache/
-control/skydive-pi4/tmp/
-control/skydive-pi4/vendor/driver-*/
+hardware/mac/app/movie.py
+hardware/mac/app/recorder.py
+hardware/control/skydive-pi4/cache/
+hardware/control/skydive-pi4/tmp/
+hardware/control/skydive-pi4/vendor/driver-*/

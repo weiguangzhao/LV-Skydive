@@ -2,7 +2,7 @@
 
 ## 从 Mac 连接真机
 
-按[部署说明](../../README.md)安装依赖后，Ubuntu 运行 `control/start.sh`，Mac 运行 `./mac/start.sh user@station`。Mac 的本地网关负责网页、WebSocket 转发和点云请求。工位的控制与视频服务只监听 `127.0.0.1:8765`。点云读取程序也使用这个端口。
+按[部署说明](../../README.md)安装依赖后，Ubuntu 在 `~/workspace/LV-Skydive` 运行 `./control/start.sh`，Mac 在仓库根目录运行 `./hardware/mac/start.sh user@station`。Mac 的本地网关负责网页、WebSocket 转发和点云请求。工位的控制与视频服务只监听 `127.0.0.1:8765`。点云读取程序也使用这个端口。
 
 `config.yaml` 中的相机序列号和旋转参数需要和现场设备匹配。安装脚本为 L515 和 D405 分别安装 pyrealsense2 2.54.2.5684 和 2.59.2.11152。详细设备依赖见[工位说明](../README.md)。
 

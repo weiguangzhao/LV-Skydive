@@ -9,7 +9,7 @@ Bilingual browser console for two Franka FR3 arms and two Sharpa Wave hands. The
 Follow the [deployment guide](../README.md) to start the Ubuntu service. Run the following from the repository root on a Mac with Python 3 and OpenSSH.
 
 ```sh
-./mac/start.sh user@station
+./hardware/mac/start.sh user@station
 ```
 
 The launcher serves the console locally on 127.0.0.1:8766 and opens the [Chinese UI](http://127.0.0.1:8766/index.html?station=1). The [English UI](http://127.0.0.1:8766/index_en.html?station=1) uses the same connection. Use `--no-open` to skip opening a browser, `--port` to change the local port, or `--pi4-dir workspace/skydive-pi4` for the original GPU installation. The remote station listens on 127.0.0.1:8765.
@@ -38,7 +38,7 @@ The Mac gateway in `app/mac.py` serves only files under `app/web/`. Its `app/pi4
 | `pi4.js` | Point cloud decoding, rendering and region selection |
 | `index.html`, `index_en.html`, `lang.js`, `style.css` | Chinese and English interfaces |
 
-With Node.js 20 or later, run `node --test` from `mac/` to check preview and connection behavior. The tests use local models and stubbed sockets.
+With Node.js 20 or later, run `node --test` from `hardware/mac/` to check preview and connection behavior. The tests use local models and stubbed sockets.
 
 ## Licensing
 
